@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <style>
+        /* Ajuste fino para a tabela não ficar grudada nas bordas */
+        .container { margin-top: 50px; }
+        .table-container { 
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>  
+  </head>
+  <body>
+      
+    <div class="container">
+    <div class="table-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary m-0">Lista de Alunos</h2>
+            <button id="btnCarregar" class="btn btn-success d-flex align-items-center" onclick="listarAlunos()">
+                <span id="spinner" class="spinner-border spinner-border-sm d-none me-2" role="status"></span>
+                Carregar Dados da API
+            </button>
+        </div>
+
+        <div id="divErro" class="alert alert-danger d-none" role="alert">
+            <span id="spanErro"></span>
+        </div>
+        
+        <div id="divSucesso" class="alert alert-success d-none" role="alert">
+            <span id="spanSucesso">Dados carregados com sucesso!</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Matrícula</th>
+                        <th scope="col">Nome Completo</th>
+                        <th scope="col" class="text-center">Nota 1</th>
+                        <th scope="col" class="text-center">Nota 2</th>
+                        <th scope="col" class="text-center">Média Final</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo-tabela">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+    <script src="javascript/03-conjunto-dados.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+
