@@ -1,3 +1,5 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 const urlApi = "https://localhost:7196/api/BasicoAPI/Saudacao";
 // Pegar elementos do HTML
 const botao = document.getElementById('btnChamar');

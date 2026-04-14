@@ -1,4 +1,4 @@
-export {};
+
 
 let urlAlunos: string = "https://localhost:7196/api/basico-api/listar-alunos/";
 
@@ -40,4 +40,30 @@ function listarAlunos(): void {
             divErro.classList.remove("d-none");
             console.error(erro);
         });
+}
+
+function renderizarTabela(alunos: Aluno[]): void {
+    const corpoTabela = document.getElementById("corpo-tabela") as HTMLTableSectionElement;
+
+    corpoTabela.innerHTML = "";
+
+    alunos.forEach(aluno => {
+        // Calcular média
+        const media = (aluno.nota1 + aluno.nota2) / 2;
+
+        // Cria uma linha na tabela
+        const linha = document.createElement("tr");
+
+        // Preenche a linha com os dados do aluno
+        linha.innerHTML = `
+            <td>${aluno.matricula}</td>
+            <td>${aluno.nome}</td>
+            <td class="text-center">${aluno.nota1.toFixed(1)}</td>
+            <td class="text-center">${aluno.nota2.toFixed(1)}</td>
+            <td class="text-center">${media.toFixed(2)}</td>
+        `;
+
+        // Adiciona a linha ao corpo da tabela
+        corpoTabela.appendChild(linha);
+    })
 }

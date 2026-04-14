@@ -1,4 +1,6 @@
-let urlBase = "https://localhost:7196/api/basico-api/gerar-cracha/";
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+let urlCracha = "https://localhost:7196/api/basico-api/gerar-cracha/";
 const divGCSucesso = document.getElementById("areaSucesso");
 const spanGCSucesso = document.getElementById("sucesso");
 const divGCErro = document.getElementById("areaErro");
@@ -18,7 +20,7 @@ function gerarCracha() {
     divGCErro.classList.add("d-none");
     divGCSucesso.classList.add("d-none");
     // Montar url
-    let urlFinal = urlBase + `${nome.value}/${cargo.value}`;
+    let urlFinal = urlCracha + `${nome.value}/${cargo.value}`;
     // Faz a chamada e encadeia as ações
     fetch(urlFinal)
         .then(resposta => {
